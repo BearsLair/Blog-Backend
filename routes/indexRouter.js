@@ -6,6 +6,8 @@ import {
   commentCreation,
 } from "../controllers/blogControllers.js";
 
+// Create users
+
 // Get all posts
 indexRouter.get("/api", (req, res) => {
   res.json({ message: "hello world!" });
@@ -13,7 +15,7 @@ indexRouter.get("/api", (req, res) => {
 
 // Login
 
-// Log out ???
+// Log out??? Client-side???
 
 // Get single post and it's comments
 
