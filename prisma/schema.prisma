@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+// After updating schema run:
+// npx prisma migrate dev --name <name>
+// npx prisma generate
+
+// View Database:
+// npx prisma studio
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @default(uuid())
+  FirstName String
+  LastName String
+  Username String
+  Password String
+  Email String
+  Author Boolean @default(false)
+  Admin Boolean @default(false)
+  post Post[]
+  comment Comment[]
+}
+
+model Post {
+  id Int @id @default(autoincrement())
+  Title String
+  TimeStamp DateTime @default(now())
+  Text String
+  Published Boolean @default(false)
+  user User @relation(fields: [UserId], references: [id])
+  UserId String
+  comment Comment[]
+}
+
+model Comment {
+  id Int @id @default(autoincrement())
+  TimeStamp DateTime @default(now())
+  Text String
+  user User @relation(fields: [UserId], references: [id])
+  UserId String
+  post Post @relation(fields: [PostId], references: [id])
+  PostId Int
+}
