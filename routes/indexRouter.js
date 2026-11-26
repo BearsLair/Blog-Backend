@@ -1,7 +1,10 @@
 import { Router } from "express";
 const indexRouter = Router();
 
-import { postCreation } from "../controllers/blogControllers.js";
+import {
+  postCreation,
+  commentCreation,
+} from "../controllers/blogControllers.js";
 
 // Get all posts
 indexRouter.get("/api", (req, res) => {
@@ -22,6 +25,7 @@ indexRouter.post("/api/posts", postCreation);
 // Delete post
 
 // Create comment
+indexRouter.post("/api/comments", commentCreation);
 
 // Edit comment
 
