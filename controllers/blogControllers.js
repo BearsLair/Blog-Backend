@@ -1,5 +1,37 @@
 import { prisma } from "../lib/prisma.js";
 
+export async function createUser(req, res) {
+  const { firstName, lastName, username, password, email, author, admin } =
+    req.body;
+
+  try {
+    await prisma.user.create({
+      data: {
+        FirstName: firstName,
+        LastName: lastName,
+        Username: username,
+        Password: password,
+        Email: email,
+        Author: author,
+        Admin: admin,
+      },
+    });
+  } catch (err) {
+    console.error("error creating new user: ", err);
+  } finally {
+    console.log(`user ${username} added to db`);
+    res.json({
+      FirstName: firstName,
+      LastName: lastName,
+      Username: username,
+      Password: password,
+      Email: email,
+      Author: author,
+      Admin: admin,
+    });
+  }
+}
+
 export async function postCreation(req, res) {
   const { title, text, userId } = req.body;
 

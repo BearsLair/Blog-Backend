@@ -4,9 +4,11 @@ const indexRouter = Router();
 import {
   postCreation,
   commentCreation,
+  createUser,
 } from "../controllers/blogControllers.js";
 
 // Create users
+indexRouter.post("/api/user", createUser);
 
 // Get all posts
 indexRouter.get("/api", (req, res) => {
