@@ -5,15 +5,14 @@ import {
   postCreation,
   commentCreation,
   createUser,
+  getAllPublishedPosts,
 } from "../controllers/blogControllers.js";
 
 // Create users
 indexRouter.post("/api/user", createUser);
 
-// Get all posts
-indexRouter.get("/api", (req, res) => {
-  res.json({ message: "hello world!" });
-});
+// Get all (published) posts
+indexRouter.get("/api/posts/published", getAllPublishedPosts);
 
 // Login
 

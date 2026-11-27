@@ -32,6 +32,23 @@ export async function createUser(req, res) {
   }
 }
 
+export async function getAllPublishedPosts(req, res) {
+  try {
+    const allPosts = await prisma.post.findMany({
+      where: {
+        Published: true,
+      },
+      orderBy: {
+        id: "asc",
+      },
+    });
+
+    res.json(allPosts);
+  } catch (err) {
+    console.error("error retrieving all posts", err);
+  }
+}
+
 export async function postCreation(req, res) {
   const { title, text, userId } = req.body;
 
