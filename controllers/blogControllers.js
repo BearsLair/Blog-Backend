@@ -27,7 +27,7 @@ export async function createUser(req, res) {
     console.error("error creating new user: ", err);
   } finally {
     console.log(`user ${username} added to db`);
-    res.json({
+    res.status(201).json({
       FirstName: firstName,
       LastName: lastName,
       Username: username,
@@ -86,7 +86,7 @@ export async function postCreation(req, res) {
   } finally {
     console.log(`Post with ${title} added`);
     // For testing, remove later:
-    res.json({
+    res.status(201).json({
       Title: title,
       Text: text,
       UserId: userId,
@@ -111,7 +111,7 @@ export async function commentCreation(req, res) {
     console.log(`Comment with '${text}' added to post`);
 
     // For testing, remove later:
-    res.json({
+    res.status(201).json({
       Text: text,
       UserId: userId,
       PostId: postId,
