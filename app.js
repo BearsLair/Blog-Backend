@@ -3,7 +3,6 @@ const app = express();
 
 import indexRouter from "./routes/indexRouter.js";
 
-app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use("/", indexRouter);
 
