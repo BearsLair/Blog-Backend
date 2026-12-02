@@ -11,8 +11,8 @@ import {
 // Create users
 indexRouter.post("/api/user", createUser);
 
-// Get all (published) posts
-indexRouter.get("/api/posts/published", getAllPublishedPosts);
+// Get all posts
+indexRouter.get("/api/posts/", getAllPublishedPosts);
 
 // Login
 
