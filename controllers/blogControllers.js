@@ -46,9 +46,6 @@ export async function logIn(req, res) {
   const { username, password } = req.body;
   console.log("username: ", username, "password:", password);
   try {
-    const hashedPass = await hashedPassword(password);
-    console.log("hashedPassword: ", hashedPass);
-
     const user = await prisma.user.findFirstOrThrow({
       where: {
         Username: username,
@@ -57,12 +54,14 @@ export async function logIn(req, res) {
 
     console.log("user: ", user);
 
-    const validPass = passwordAuth(hashedPass, user.password);
+    const validPass = passwordAuth(password, user.Password);
 
     if (!validPass) {
       res.json({ message: "Password incorrect" });
     } else {
-      const token = JWTAuth(user.id);
+      // NOTE: Put AWAIT BEFORE EXTERNAL ASYNC FUNCTIONS!!!
+      const token = await JWTAuth(user.id);
+      console.log("token: ", token);
       res.json({ token: token });
     }
   } catch (error) {

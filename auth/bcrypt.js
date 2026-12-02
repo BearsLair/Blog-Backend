@@ -11,5 +11,6 @@ export async function hashedPassword(password) {
 export async function passwordAuth(input, password) {
   console.log("input: ", input, " password: ", password);
   const validPass = await bcrypt.compare(input, password);
+  console.log("bcrypt compare: ", validPass);
   return validPass;
 }

@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 
 export default async function JWTAuth(userId) {
+  console.log("in JWT authorization", userId);
   try {
     const payload = {
       userId,
