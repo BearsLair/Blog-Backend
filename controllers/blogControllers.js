@@ -1,8 +1,15 @@
 import { prisma } from "../lib/prisma.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export async function createUser(req, res) {
+  console.log("req.body: ", req.body);
   const { firstName, lastName, username, password, email, author, admin } =
     req.body;
+
+  console.log("Password: ", password);
+
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   try {
     await prisma.user.create({
@@ -10,7 +17,7 @@ export async function createUser(req, res) {
         FirstName: firstName,
         LastName: lastName,
         Username: username,
-        Password: password,
+        Password: hashedPassword,
         Email: email,
         Author: author,
         Admin: admin,
@@ -32,6 +39,8 @@ export async function createUser(req, res) {
   }
 }
 
+export async function logIn(req, res) {}
+
 export async function getAllPublishedPosts(req, res) {
   try {
     const allPosts = await prisma.post.findMany({
@@ -49,17 +58,29 @@ export async function getAllPublishedPosts(req, res) {
   }
 }
 
+// Create post
 export async function postCreation(req, res) {
-  const { title, text, userId } = req.body;
+  const { title, text, published, userId } = req.body;
 
   try {
-    await prisma.post.create({
-      data: {
-        Title: title,
-        Text: text,
-        UserId: userId,
-      },
-    });
+    if (published === true) {
+      await prisma.post.create({
+        data: {
+          Title: title,
+          Text: text,
+          Published: published,
+          UserId: userId,
+        },
+      });
+    } else {
+      await prisma.post.create({
+        data: {
+          Title: title,
+          Text: text,
+          UserId: userId,
+        },
+      });
+    }
   } catch (error) {
     console.error("Error creating post on db, ", error);
   } finally {
