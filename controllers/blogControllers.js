@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js";
-import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import JWTAuth from "../auth/authorization.js";
+import { passwordAuth, hashedPassword } from "../auth/bcrypt.js";
 
 export async function createUser(req, res) {
   console.log("req.body: ", req.body);
@@ -9,15 +10,17 @@ export async function createUser(req, res) {
 
   console.log("Password: ", password);
 
-  const hashedPassword = await bcrypt.hash(password, 10);
-
   try {
+    // Note: Need to add await to imported async function
+    const hashedPass = await hashedPassword(password);
+    console.log("hashedPass in blogControllers, ", hashedPass);
+
     await prisma.user.create({
       data: {
         FirstName: firstName,
         LastName: lastName,
         Username: username,
-        Password: hashedPassword,
+        Password: hashedPass,
         Email: email,
         Author: author,
         Admin: admin,
@@ -39,7 +42,34 @@ export async function createUser(req, res) {
   }
 }
 
-export async function logIn(req, res) {}
+export async function logIn(req, res) {
+  const { username, password } = req.body;
+  console.log("username: ", username, "password:", password);
+  try {
+    const hashedPass = await hashedPassword(password);
+    console.log("hashedPassword: ", hashedPass);
+
+    const user = await prisma.user.findFirstOrThrow({
+      where: {
+        Username: username,
+      },
+    });
+
+    console.log("user: ", user);
+
+    const validPass = passwordAuth(hashedPass, user.password);
+
+    if (!validPass) {
+      res.json({ message: "Password incorrect" });
+    } else {
+      const token = JWTAuth(user.id);
+      res.json({ token: token });
+    }
+  } catch (error) {
+    res.json({ message: "Username not found" });
+    console.error(error);
+  }
+}
 
 export async function getAllPublishedPosts(req, res) {
   try {
