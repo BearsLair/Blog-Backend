@@ -123,6 +123,7 @@ export async function postCreation(req, res) {
   }
 }
 
+// Create comment on post
 export async function commentCreation(req, res) {
   const { text, userId, postId } = req.body;
 
@@ -145,5 +146,34 @@ export async function commentCreation(req, res) {
       UserId: userId,
       PostId: postId,
     });
+  }
+}
+
+// Get single post and its comments
+export async function singlePostAndComments(req, res) {
+  const id = parseInt(req.params.id);
+
+  try {
+    // Get post based on post id
+    const post = await prisma.post.findUnique({
+      where: {
+        id: id,
+      },
+    });
+
+    console.log(post);
+    // Get comments base on post id
+    const comments = await prisma.comment.findMany({
+      where: {
+        PostId: id,
+      },
+    });
+    // Send post/comments in json response
+    res.json({
+      post: post,
+      comments: comments,
+    });
+  } catch (error) {
+    console.error("Error getting a post and its comments", error);
   }
 }

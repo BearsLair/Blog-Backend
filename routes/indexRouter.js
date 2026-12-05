@@ -7,6 +7,7 @@ import {
   createUser,
   getAllPublishedPosts,
   logIn,
+  singlePostAndComments,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -21,6 +22,7 @@ indexRouter.post("/api/login", logIn);
 // Log out??? Client-side???
 
 // Get single post and it's comments
+indexRouter.get("/api/posts/:id", singlePostAndComments);
 
 // Create post
 indexRouter.post("/api/posts", postCreation);
