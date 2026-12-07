@@ -8,6 +8,7 @@ import {
   getAllPublishedPosts,
   logIn,
   singlePostAndComments,
+  editPost,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -28,6 +29,7 @@ indexRouter.get("/api/posts/:id", singlePostAndComments);
 indexRouter.post("/api/posts", postCreation);
 
 // Edit post
+indexRouter.put("/api/posts", editPost);
 
 // Delete post
 

@@ -123,6 +123,23 @@ export async function postCreation(req, res) {
   }
 }
 
+// Edit post
+export async function editPost(req, res) {
+  const { id, newText } = req.body;
+
+  try {
+    await prisma.post.update({
+      where: { id: id },
+      data: { Text: newText },
+    });
+
+    res.status(201).json({ Text: newText });
+  } catch (error) {
+    console.error("Error editing post: ", error);
+    res.json("Sorry, unable to update the post at this time.");
+  }
+}
+
 // Create comment on post
 export async function commentCreation(req, res) {
   const { text, userId, postId } = req.body;
