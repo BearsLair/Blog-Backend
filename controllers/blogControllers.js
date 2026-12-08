@@ -238,6 +238,21 @@ export async function singlePostAndComments(req, res) {
 }
 
 // Edit a comment
+export async function editComment(req, res) {
+  const { id, newText } = req.body;
+
+  try {
+    await prisma.comment.update({
+      where: { id: id },
+      data: { Text: newText },
+    });
+
+    res.status(201).json({ CommentText: newText });
+  } catch (error) {
+    console.error(`Error editing comment ${id}: `, error);
+    res.json("Sorry, unable to update the comment at this time.");
+  }
+}
 
 // Delete a comment
 

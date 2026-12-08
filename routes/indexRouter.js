@@ -10,6 +10,7 @@ import {
   singlePostAndComments,
   editPost,
   deletePost,
+  editComment,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -21,7 +22,7 @@ indexRouter.get("/api/posts/", getAllPublishedPosts);
 // Login
 indexRouter.post("/api/login", logIn);
 
-// Log out??? Client-side???
+// Log out??? Client-side??? Add to token to blacklist?
 
 // Get single post and it's comments
 indexRouter.get("/api/posts/:id", singlePostAndComments);
@@ -39,6 +40,7 @@ indexRouter.delete("/api/posts", deletePost);
 indexRouter.post("/api/comments", commentCreation);
 
 // Edit comment
+indexRouter.put("/api/comments", editComment);
 
 // Delete comment
 
