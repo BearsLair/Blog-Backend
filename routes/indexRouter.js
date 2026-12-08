@@ -9,6 +9,7 @@ import {
   logIn,
   singlePostAndComments,
   editPost,
+  deletePost,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -32,6 +33,7 @@ indexRouter.post("/api/posts", postCreation);
 indexRouter.put("/api/posts", editPost);
 
 // Delete post
+indexRouter.delete("/api/posts", deletePost);
 
 // Create comment
 indexRouter.post("/api/comments", commentCreation);

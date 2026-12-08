@@ -135,8 +135,47 @@ export async function editPost(req, res) {
 
     res.status(201).json({ Text: newText });
   } catch (error) {
-    console.error("Error editing post: ", error);
+    console.error(`Error editing post ${id}: `, error);
     res.json("Sorry, unable to update the post at this time.");
+  }
+}
+
+// Delete single post
+export async function deletePost(req, res) {
+  const { id } = req.body;
+
+  console.log(typeof id);
+
+  // Delete the post
+  try {
+    // See if the post has any comments
+    const comments = await prisma.comment.findMany({
+      where: {
+        PostId: id,
+      },
+    });
+
+    console.log("comments: ", comments);
+
+    // Delete the comments, if they exist, connected to that post.
+    if (comments.length > 0) {
+      await prisma.comment.deleteMany({
+        where: {
+          PostId: id,
+        },
+      });
+    }
+
+    // Then delete the post itself.
+    await prisma.post.delete({
+      where: {
+        id: id,
+      },
+    });
+
+    res.status(200).json({ message: "Post and comments successfuly deleted." });
+  } catch (error) {
+    console.error(`Error deleting post with id ${id} `, error);
   }
 }
 
