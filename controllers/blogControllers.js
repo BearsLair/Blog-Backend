@@ -182,32 +182,6 @@ export async function deletePost(req, res) {
   }
 }
 
-// Create comment on post
-export async function commentCreation(req, res) {
-  const { text, userId, postId } = req.body;
-
-  try {
-    await prisma.comment.create({
-      data: {
-        Text: text,
-        UserId: userId,
-        PostId: postId,
-      },
-    });
-  } catch (error) {
-    console.error("Error creating post on db, ", error);
-  } finally {
-    console.log(`Comment with '${text}' added to post`);
-
-    // For testing, remove later:
-    res.status(201).json({
-      Text: text,
-      UserId: userId,
-      PostId: postId,
-    });
-  }
-}
-
 // Get single post and its comments
 export async function singlePostAndComments(req, res) {
   const id = parseInt(req.params.id);
@@ -254,6 +228,48 @@ export async function editComment(req, res) {
   }
 }
 
+// Create comment on post
+export async function commentCreation(req, res) {
+  const { text, userId, postId } = req.body;
+
+  try {
+    await prisma.comment.create({
+      data: {
+        Text: text,
+        UserId: userId,
+        PostId: postId,
+      },
+    });
+  } catch (error) {
+    console.error("Error creating post on db, ", error);
+  } finally {
+    console.log(`Comment with '${text}' added to post`);
+
+    // For testing, remove later:
+    res.status(201).json({
+      Text: text,
+      UserId: userId,
+      PostId: postId,
+    });
+  }
+}
+
 // Delete a comment
+export async function deleteComment(req, res) {
+  const { id } = req.body;
+
+  try {
+    // Delete the comment
+    await prisma.comment.delete({
+      where: {
+        id: id,
+      },
+    });
+
+    res.status(200).json({ message: "Comment was successfuly deleted." });
+  } catch (error) {
+    console.error(`Error deleting comment with id ${id} `, error);
+  }
+}
 
 // Delete user, and their posts and comments (to their posts/to other posts)

@@ -11,6 +11,7 @@ import {
   editPost,
   deletePost,
   editComment,
+  deleteComment,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -43,6 +44,7 @@ indexRouter.post("/api/comments", commentCreation);
 indexRouter.put("/api/comments", editComment);
 
 // Delete comment
+indexRouter.delete("/api/comments", deleteComment);
 
 // Admin: Remove user (and their posts/comments)
 
