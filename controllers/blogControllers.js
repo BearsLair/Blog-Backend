@@ -62,6 +62,8 @@ export async function logIn(req, res) {
       // NOTE: Put AWAIT BEFORE EXTERNAL ASYNC FUNCTIONS!!!
       const token = await JWTAuth(user.id);
       console.log("token: ", token);
+
+      // TODO: token stored in localStorage, change to HTTP Cookie
       res.json({ token: token });
     }
   } catch (error) {
@@ -70,6 +72,7 @@ export async function logIn(req, res) {
   }
 }
 
+// Get all published posts viewable by all users
 export async function getAllPublishedPosts(req, res) {
   try {
     const allPosts = await prisma.post.findMany({
@@ -233,3 +236,9 @@ export async function singlePostAndComments(req, res) {
     console.error("Error getting a post and its comments", error);
   }
 }
+
+// Edit a comment
+
+// Delete a comment
+
+// Delete user, and their posts and comments (to their posts/to other posts)
