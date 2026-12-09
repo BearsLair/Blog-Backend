@@ -30,6 +30,7 @@ model User {
   Admin Boolean @default(false)
   post Post[]
   comment Comment[]
+  Blacklisted Boolean @default(false)
 }
 
 model Post {

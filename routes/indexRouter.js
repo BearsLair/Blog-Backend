@@ -12,6 +12,7 @@ import {
   deletePost,
   editComment,
   deleteComment,
+  blacklistUser,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -46,6 +47,7 @@ indexRouter.put("/api/comments", editComment);
 // Delete comment
 indexRouter.delete("/api/comments", deleteComment);
 
-// Admin: Remove user (and their posts/comments)
+// Admin: Blacklist user
+indexRouter.put("/api/blacklist", blacklistUser);
 
 export default indexRouter;

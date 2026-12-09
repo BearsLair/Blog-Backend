@@ -272,4 +272,22 @@ export async function deleteComment(req, res) {
   }
 }
 
-// Delete user, and their posts and comments (to their posts/to other posts)
+// Blacklist user
+export async function blacklistUser(req, res) {
+  const { id } = req.body;
+
+  try {
+    const user = await prisma.user.update({
+      where: {
+        id: id,
+      },
+      data: {
+        Blacklisted: true,
+      },
+    });
+
+    res.status(201).json({ message: `User with id ${id} blacklisted` });
+  } catch (error) {
+    console.error("Error blacklisting user: ", error);
+  }
+}
