@@ -1,6 +1,8 @@
 import { Router } from "express";
 const indexRouter = Router();
 import registerValidators from "../validators/registerValidation.js";
+import validatePost from "../validators/validatePost.js";
+import validateComment from "../validators/validateComment.js";
 
 import {
   postCreation,
@@ -31,19 +33,19 @@ indexRouter.post("/api/login", logIn);
 indexRouter.get("/api/posts/:id", singlePostAndComments);
 
 // Create post
-indexRouter.post("/api/posts", postCreation);
+indexRouter.post("/api/posts", validatePost, postCreation);
 
 // Edit post
-indexRouter.put("/api/posts", editPost);
+indexRouter.put("/api/posts", validatePost, editPost);
 
 // Delete post
 indexRouter.delete("/api/posts", deletePost);
 
 // Create comment
-indexRouter.post("/api/comments", commentCreation);
+indexRouter.post("/api/comments", validateComment, commentCreation);
 
 // Edit comment
-indexRouter.put("/api/comments", editComment);
+indexRouter.put("/api/comments", validateComment, editComment);
 
 // Delete comment
 indexRouter.delete("/api/comments", deleteComment);

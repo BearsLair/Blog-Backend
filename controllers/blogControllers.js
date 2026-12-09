@@ -24,7 +24,15 @@ export async function createUser(req, res) {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
+      return res.status(400).json({
+        errors: errors.array(),
+        input: {
+          firstName: firstName,
+          lastName: lastName,
+          username: username,
+          email: email,
+        },
+      });
     }
 
     // Note: Need to add await to imported async function
@@ -110,7 +118,33 @@ export async function getAllPublishedPosts(req, res) {
 export async function postCreation(req, res) {
   const { title, text, published, userId } = req.body;
 
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      errors: errors.array(),
+      input: {
+        title: title,
+        text: text,
+        published: published,
+      },
+    });
+  }
+
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+        input: {
+          title: title,
+          text: text,
+          published: published,
+        },
+      });
+    }
+
     if (published === true) {
       await prisma.post.create({
         data: {
@@ -147,6 +181,17 @@ export async function editPost(req, res) {
   const { id, newText } = req.body;
 
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+        input: {
+          newText: newText,
+        },
+      });
+    }
+
     await prisma.post.update({
       where: { id: id },
       data: { Text: newText },
@@ -232,6 +277,17 @@ export async function editComment(req, res) {
   const { id, newText } = req.body;
 
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+        input: {
+          newText: newText,
+        },
+      });
+    }
+
     await prisma.comment.update({
       where: { id: id },
       data: { Text: newText },
@@ -249,6 +305,17 @@ export async function commentCreation(req, res) {
   const { text, userId, postId } = req.body;
 
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        errors: errors.array(),
+        input: {
+          text: text,
+        },
+      });
+    }
+
     await prisma.comment.create({
       data: {
         Text: text,
