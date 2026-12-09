@@ -2,6 +2,7 @@ import { prisma } from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
 import JWTAuth from "../auth/authorization.js";
 import { passwordAuth, hashedPassword } from "../auth/bcrypt.js";
+import { validationResult } from "express-validator";
 
 // TODO: Needs role validation
 export async function createUser(req, res) {
@@ -11,7 +12,7 @@ export async function createUser(req, res) {
     lastName,
     username,
     password,
-    confirmpassword,
+    confirmpass,
     email,
     author,
     admin,
@@ -20,6 +21,12 @@ export async function createUser(req, res) {
   console.log("Password: ", password);
 
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
     // Note: Need to add await to imported async function
     const hashedPass = await hashedPassword(password);
     console.log("hashedPass in blogControllers, ", hashedPass);

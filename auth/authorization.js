@@ -16,3 +16,5 @@ export default async function JWTAuth(userId) {
     throw err;
   }
 }
+
+// TODO: Verify token not in blacklist

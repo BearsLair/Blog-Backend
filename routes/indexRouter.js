@@ -1,5 +1,6 @@
 import { Router } from "express";
 const indexRouter = Router();
+import registerValidators from "../validators/registerValidation.js";
 
 import {
   postCreation,
@@ -16,7 +17,7 @@ import {
 } from "../controllers/blogControllers.js";
 
 // Create users
-indexRouter.post("/api/user", createUser);
+indexRouter.post("/api/user", registerValidators, createUser);
 
 // Get all posts
 indexRouter.get("/api/posts/", getAllPublishedPosts);
