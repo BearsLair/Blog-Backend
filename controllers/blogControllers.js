@@ -3,10 +3,19 @@ import jwt from "jsonwebtoken";
 import JWTAuth from "../auth/authorization.js";
 import { passwordAuth, hashedPassword } from "../auth/bcrypt.js";
 
+// TODO: Needs role validation
 export async function createUser(req, res) {
   console.log("req.body: ", req.body);
-  const { firstName, lastName, username, password, email, author, admin } =
-    req.body;
+  const {
+    firstName,
+    lastName,
+    username,
+    password,
+    confirmpassword,
+    email,
+    author,
+    admin,
+  } = req.body;
 
   console.log("Password: ", password);
 
