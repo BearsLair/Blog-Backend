@@ -19,6 +19,7 @@ import {
   logoutUser,
 } from "../controllers/blogControllers.js";
 
+// TODO: User token authentication on routes
 // Create users
 indexRouter.post("/api/user", registerValidators, createUser);
 
