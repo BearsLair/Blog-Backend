@@ -16,6 +16,7 @@ import {
   editComment,
   deleteComment,
   blacklistUser,
+  logoutUser,
 } from "../controllers/blogControllers.js";
 
 // Create users
@@ -26,6 +27,9 @@ indexRouter.get("/api/posts/", getAllPublishedPosts);
 
 // Login
 indexRouter.post("/api/login", logIn);
+
+// Logout
+indexRouter.delete("/api/login", logoutUser);
 
 // Log out??? Client-side??? Add to token to blacklist?
 

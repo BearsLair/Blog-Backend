@@ -96,6 +96,25 @@ export async function logIn(req, res) {
   }
 }
 
+// User logout
+export async function logoutUser(req, res) {
+  const token = req.body.token;
+  // TODO: delete token on client
+
+  // Delete token from db
+  try {
+    await prisma.token.deleteMany({
+      where: {
+        token: token,
+      },
+    });
+
+    res.json({ message: "user logged out" });
+  } catch (error) {
+    console.error("Error loggout out user: ", error);
+  }
+}
+
 // Get all published posts viewable by all users
 export async function getAllPublishedPosts(req, res) {
   try {
