@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
-import JWTAuth from "../auth/authorization.js";
+import { JWTLogin, JWTVerify } from "../auth/authorization.js";
 import { passwordAuth, hashedPassword } from "../auth/bcrypt.js";
 import { validationResult } from "express-validator";
 
@@ -84,7 +84,7 @@ export async function logIn(req, res) {
       res.json({ message: "Password incorrect" });
     } else {
       // NOTE: Put AWAIT BEFORE EXTERNAL ASYNC FUNCTIONS!!!
-      const token = await JWTAuth(user.id);
+      const token = await JWTLogin(user);
       console.log("token: ", token);
 
       // TODO: token stored in localStorage, change to HTTP Cookie
